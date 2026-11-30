@@ -1,33 +1,15 @@
 # La Perrera
 
-Aplicación para jugar Texas Hold’em con fichas virtuales. Cada jugador abre la mesa en horizontal desde su navegador. La aplicación controla los turnos, las ciegas, las apuestas y los pozos secundarios.
+Abre https://la-perrera.vercel.app para llevar la cuenta de las fichas durante una partida con cartas físicas. Una persona crea la mesa y comparte el código de seis caracteres. Cada jugador entra desde su navegador y registra sus aportaciones. Quien creó la mesa entrega el pozo al ganador.
 
-[Abrir La Perrera](https://la-perrera.vercel.app)
+## Publicación en Vercel
 
-## Cómo jugar
+Usa la carpeta que contiene package.json como raíz del proyecto. La web está en public/ y la función compartida en api/mesa.js. Conecta un almacén privado de Vercel Blob al proyecto antes de desplegar para que la función reciba BLOB_READ_WRITE_TOKEN. Cada mesa se guarda en un archivo privado y las escrituras utilizan el ETag para controlar aportaciones simultáneas. La página consulta el estado cada cinco segundos mientras está visible. El uso está sujeto a las cuotas del plan Hobby.
 
-1. Crea una mesa y comparte el código con los jugadores.
-2. Ordena los asientos hacia la izquierda, configura las ciegas e inicia la mano.
-3. En tu turno puedes pasar, igualar, subir, ir all-in o retirarte. Al mostrar las cartas, el anfitrión selecciona los ganadores de cada pozo.
+En Jugadores, el anfitrión puede usar «Ordenar asientos» para indicar quién está a la izquierda de cada persona. El primer asiento de la lista es el suyo y tras el último se vuelve al primero. «Pasar turno» mantiene al jugador en la mano. «No entrar en esta mano» salta su asiento hasta la siguiente mano y conserva en el pozo las aportaciones anteriores. El anfitrión entrega el pozo a un participante o, si está vacío, pulsa «Iniciar otra mano».
 
-## Desarrollo local
+## Texas Hold’em sin límite con cartas físicas
 
-Necesitas Node.js, npm y acceso a un proyecto Vercel con almacenamiento privado de Vercel Blob. Habilita la variable `BLOB_READ_WRITE_TOKEN` para el entorno Development. Para pruebas, utiliza un almacén separado del de las partidas en producción.
+Con el pozo vacío, el anfitrión ordena los asientos hacia la izquierda, elige las dos ciegas e inicia la mano de Texas. Las ciegas se descuentan del saldo y el botón rota entre manos. Cada jugador usa su celular para pasar o igualar, subir, retirarse o ir all-in con su saldo exacto. Las recargas se hacen entre manos y quien llega durante una mano espera a la siguiente.
 
-```sh
-git clone https://github.com/FrancisJaramilloC/LaPerrera.git
-cd LaPerrera
-npm ci
-npx vercel link
-npx vercel env pull .env.local
-npx vercel dev
-```
-
-Abre la dirección local que indique la terminal. Para probar dos jugadores en un equipo, abre la segunda sesión en una ventana privada.
-
-## Archivos principales
-
-- `public/index.html` y `public/static/mesa.css` definen la vista y los estilos.
-- `public/static/mesa.js` controla la interacción, las animaciones y la actualización de la mesa.
-- `api/mesa.js` procesa las acciones y guarda las partidas.
-- `lib/holdem.js` implementa las reglas de Texas Hold’em y el reparto de pozos.
+La mesa lleva las apuestas de preflop, flop, turn y river. Repartan las cartas físicas correspondientes a cada etapa. Si ya no hay más apuestas posibles por all-in, completen las cartas comunitarias y muestren las manos. El anfitrión marca quién ganó cada pozo, incluyendo todos los ganadores en caso de empate. La mesa limita los candidatos según lo aportado y distribuye las fichas.
