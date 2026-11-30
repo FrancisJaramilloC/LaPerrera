@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b18">
+<title>La Perrera · Mesa de póker</title><link rel="stylesheet" href="/static/mesa.css?v=7"><script defer src="/static/mesa.js?v=7"></script>
+</head>
+<body>
+<header><div class="brand"><span class="seal" aria-hidden="true">♠</span> La Perrera</div><span class="barname">Club de póker</span></header>
+<main>
+<section id="lobby">
+<div class="gallery"><figure><img src="/static/cuadro.webp" alt="Cuadro al óleo de perros jugando al póker bajo una lámpara de bar"></figure><span class="plate">La partida de los perros</span></div>
+<section class="panel entrance">
+<h1>Una mesa entre amigos</h1>
+<p>Usa tus cartas y lleva aquí la cuenta de las fichas.</p>
+<div class="tabs"><button id="createTab" type="button" aria-pressed="true">Crear mesa</button><button id="joinTab" type="button" aria-pressed="false">Unirme con código</button></div>
+<form id="entry"><label>Tu nombre<input id="name" maxlength="24" autocomplete="nickname" placeholder="Nombre en la mesa" required></label>
+<label id="codeLabel" hidden>Código de mesa<input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="6 caracteres"></label>
+<label>Saldo inicial en fichas (USD)<input id="initial" inputmode="decimal" placeholder="0,00" required></label>
+<button class="gold" id="enter">Crear mesa</button></form>
+</section></section>
+
+<section id="game" hidden>
+<div class="gamehead"><img class="mini" src="/static/cuadro.webp" alt=""><div><span class="eyebrow">Mesa compartida</span><h1 id="roomCode"></h1></div><button class="outline" id="copy">Copiar código</button></div>
+<section class="felt"><div class="feltinn"><span class="eyebrow" id="round"></span><h2>Pozo común</h2><strong id="pot"></strong><div class="suits" aria-hidden="true">♠　♥　♣　♦</div></div></section>
+<p id="lastResult" class="result" hidden></p>
+<details id="holdSetup" class="panel" hidden>
+<summary>Jugar Texas Hold’em</summary>
+<form id="blindForm"><div class="blindInputs">
+<label>Ciega chica (¢)<input id="smallBlind" type="number" min="1" max="100000000" step="1" inputmode="numeric" value="5" required></label>
+<label>Ciega grande (¢)<input id="bigBlind" type="number" min="1" max="100000000" step="1" inputmode="numeric" value="10" required></label>
+</div><p id="blindHint"></p><button id="holdStart" class="gold">Publicar ciegas e iniciar mano</button></form></details>
+<section class="turn panel"><strong id="turn" aria-live="polite"></strong><button class="outline" id="pass" hidden>Pasar turno</button></section>
+<button class="outline sitout" id="out">No entrar en esta mano</button>
+<div class="rack panel"><div class="row"><div><span class="eyebrow">Tu saldo</span><strong id="balance"></strong></div><button class="outline" id="openAdd">Agregar fichas</button></div>
+<section id="holdActions" hidden><h2>Tu jugada</h2>
+<div class="holdButtons"><button id="holdCall" class="gold"></button><button id="holdAll" class="outline">All-in</button><button id="holdFold" class="outline">Retirarme</button></div></section>
+<div id="chipPicker"><h2 id="chipHeading">Elige tus fichas</h2><div id="chips" class="chips"></div>
+<div class="selection"><span id="chosen">Sin fichas seleccionadas</span><button id="clear" class="link" disabled>Limpiar</button></div></div><button id="bet" class="gold" disabled>Aportar al pozo</button>
+<form id="raiseForm" hidden><label>Subir hasta (¢)<input id="raiseTo" type="number" min="1" step="1" inputmode="numeric" aria-describedby="raiseHint" required></label>
+<div class="holdButtons"><button type="button" id="raiseMin" class="outline">Mínima</button><button type="button" id="raiseMax" class="outline">Máxima</button></div>
+<p id="raiseHint"></p><button id="holdRaise" class="gold">Confirmar subida</button></form></div>
+<section id="holdAwardBox" class="panel" hidden><h2>Reparto de pozos</h2><p id="awardHint"></p>
+<form id="holdAwardForm"><div id="potList"></div><button id="holdAward" class="gold">Confirmar reparto</button></form></section>
+<section class="panel players"><div class="row"><h2>Jugadores</h2><span id="count"></span></div><ul id="people"></ul><button class="outline" id="seats" hidden>Ordenar asientos</button></section>
+<section id="awardBox" class="panel" hidden><h2>Entregar el pozo</h2><form id="awardForm"><label>Ganador de la mano<select id="winner" required></select></label><button class="outline" id="award">Confirmar ganador</button></form></section>
+<button class="outline sitout" id="next" hidden>Iniciar otra mano</button>
+<button class="link" id="back">Volver a la entrada</button>
+</section>
+<p id="notice" role="status" aria-live="polite" hidden></p>
+</main><footer><span aria-hidden="true">♣</span> Fichas virtuales · Sin pagos</footer>
+<dialog id="seatDialog"><h2>Orden hacia la izquierda</h2><p>Empieza por tu asiento. Coloca después a quien tienes a tu izquierda y sigue alrededor de la mesa.</p><ol id="seatList"></ol><div class="dialogrow"><button class="outline" id="cancelSeats">Cancelar</button><button class="gold" id="saveSeats">Guardar</button></div></dialog>
+<dialog id="addDialog"><form id="addForm"><h2>Agregar fichas</h2><label>Importe en fichas (USD)<input id="amount" placeholder="0,00" inputmode="decimal" required></label><div class="dialogrow"><button type="button" class="outline" id="cancel">Cancelar</button><button class="gold">Agregar</button></div></form></dialog>
+</body></html>
