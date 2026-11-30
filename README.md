@@ -1,6 +1,6 @@
 # La Perrera
 
-Aplicación para jugar Texas Hold’em con cartas físicas y fichas virtuales. Cada jugador abre la mesa en horizontal desde su navegador. La aplicación controla los turnos, las ciegas, las apuestas y los pozos secundarios.
+Aplicación para jugar Texas Hold’em con fichas virtuales. Cada jugador abre la mesa en horizontal desde su navegador. La aplicación controla los turnos, las ciegas, las apuestas y los pozos secundarios.
 
 [Abrir La Perrera](https://la-perrera.vercel.app)
 
