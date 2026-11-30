@@ -1,5 +1,7 @@
 # La Perrera
 
+<img width="1080" height="720" alt="cuadro" src="https://github.com/user-attachments/assets/27d9b214-54c7-47d4-87c2-f3acc1d5659b" />
+
 Abre https://la-perrera.vercel.app para llevar la cuenta de las fichas durante una partida con cartas físicas. Una persona crea la mesa y comparte el código de seis caracteres. Cada jugador entra desde su navegador y registra sus aportaciones. Quien creó la mesa entrega el pozo al ganador.
 
 ## Publicación en Vercel
